@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetNest - Memories</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff9f3;
+      color: #D58D70;
+    }
+
+    header {
+      background: #D58D70;
+      color: white;
+      padding: 18px 30px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #f7d8cc;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .page-header {
+      margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: #765c69;
+    }
+
+    .pet-selector {
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+
+      box-shadow: 0 5px 18px rgba(90, 53, 77, 0.08);
+
+      margin-bottom: 25px;
+    }
+
+    .pet-selector label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+
+      border: 1px solid #e8d5cf;
+      border-radius: 10px;
+
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: #e87961;
+    }
+
+    .section {
+      background: white;
+      padding: 25px;
+
+      border-radius: 18px;
+
+      box-shadow: 0 5px 18px rgba(90, 53, 77, 0.08);
+
+      margin-bottom: 25px;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+    }
+
+    .memory-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+    }
+
+    .add-btn {
+      background: #e87961;
+      color: white;
+
+      border: none;
+      border-radius: 10px;
+
+      padding: 12px 20px;
+
+      font-size: 14px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      margin-top: 18px;
+    }
+
+    .add-btn:hover {
+      background: #d96550;
+    }
+
+    .memory-count {
+      color: #765c69;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .memory-card {
+      background: #fffdfb;
+
+      border: 1px solid #eadbd6;
+
+      border-radius: 16px;
+
+      overflow: hidden;
+
+      transition: transform 0.2s;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .memory-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #f7d8cc;
+    }
+
+    .memory-content {
+      padding: 16px;
+    }
+
+    .memory-content h3 {
+      color: #5a354d;
+      margin-bottom: 7px;
+    }
+
+    .memory-date {
+      color: #e87961;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 9px;
+    }
+
+    .memory-description {
+      color: #765c69;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .delete-btn {
+      background: #f4e4e0;
+      color: #8b4050;
+
+      border: none;
+      border-radius: 8px;
+
+      padding: 9px 14px;
+
+      cursor: pointer;
+
+      font-weight: bold;
+    }
+
+    .delete-btn:hover {
+      background: #edcfc9;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: #765c69;
+    }
+
+    .empty-icon {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .no-pets {
+      background: white;
+      padding: 50px 25px;
+
+      border-radius: 18px;
+
+      text-align: center;
+
+      box-shadow: 0 5px 18px rgba(90, 53, 77, 0.08);
+    }
+
+    .no-pets h2 {
+      margin-bottom: 10px;
+    }
+
+    .no-pets p {
+      color: #765c69;
+      margin-bottom: 20px;
+    }
+
+    .no-pets a {
+      display: inline-block;
+
+      background: #e87961;
+      color: white;
+
+      text-decoration: none;
+
+      padding: 12px 20px;
+
+      border-radius: 10px;
+
+      font-weight: bold;
+    }
+
+    @media (max-width: 800px) {
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .memory-form {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .memory-image {
+        height: 240px;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    PetNest 🐾
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="pet.html">My Pets</a>
+    <a href="health.html">Health</a>
+    <a href="food.html">Food</a>
+    <a href="memories.html">Memories</a>
+    <a href="reminders.html">Reminders</a>
+  </nav>
+
+</header>
+
+
+<div class="container">
+
+  <div class="page-header">
+
+    <h1>Memories 📸</h1>
+
+    <p>
+      Save the special moments you never want to forget.
+    </p>
+
+  </div>
+
+
+  <div id="app"></div>
+
+</div>
+
+
+<script>
+
+const petIcons = {
+
+  "Dog": "🐶",
+  "Cat": "🐱",
+  "Rabbit": "🐰",
+  "Bird": "🐦",
+  "Fish": "🐠",
+  "Hamster": "🐹",
+  "Turtle": "🐢",
+  "Guinea Pig": "🐹",
+  "Horse": "🐴",
+  "Other": "🐾"
+
+};
+
+
+let pets =
+  JSON.parse(localStorage.getItem("growPawPets")) || [];
+
+
+let activePetId =
+  localStorage.getItem("growPawActivePet");
+
+
+if (!activePetId && pets.length > 0) {
+
+  activePetId = pets[0].id;
+
+  localStorage.setItem(
+    "growPawActivePet",
+    activePetId
+  );
+
+}
+
+
+function getActivePet() {
+
+  return pets.find(
+    pet => String(pet.id) === String(activePetId)
+  );
+
+}
+
+
+function getMemoryKey() {
+
+  return `growPawMemories_${activePetId}`;
+
+}
+
+
+function getMemories() {
+
+  return JSON.parse(
+    localStorage.getItem(getMemoryKey())
+  ) || [];
+
+}
+
+
+function saveMemories(memories) {
+
+  localStorage.setItem(
+    getMemoryKey(),
+    JSON.stringify(memories)
+  );
+
+}
+
+
+function formatDate(dateString) {
+
+  if (!dateString) {
+    return "";
+  }
+
+  const date =
+    new Date(dateString + "T00:00:00");
+
+  return date.toLocaleDateString(
+    "en-IN",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }
+  );
+
+}
+
+
+function renderPage() {
+
+  const app =
+    document.getElementById("app");
+
+
+  if (pets.length === 0) {
+
+    app.innerHTML = `
+
+      <div class="no-pets">
+
+        <div style="font-size:55px;">
+          🐾
+        </div>
+
+        <h2>
+          No pets added yet
+        </h2>
+
+        <p>
+          Add your first pet before saving memories.
+        </p>
+
+        <a href="pet.html">
+          + Add My First Pet
+        </a>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  if (!getActivePet()) {
+
+    activePetId =
+      pets[0].id;
+
+    localStorage.setItem(
+      "growPawActivePet",
+      activePetId
+    );
+
+  }
+
+
+  const pet =
+    getActivePet();
+
+
+  const memories =
+    getMemories();
+
+
+  app.innerHTML = `
+
+    <div class="pet-selector">
+
+      <label>
+        Currently viewing
+      </label>
+
+      <select id="petSelect">
+
+        ${pets.map(p => `
+
+          <option
+            value="${p.id}"
+            ${String(p.id) === String(activePetId) ? "selected" : ""}
+          >
+
+            ${petIcons[p.type] || "🐾"}
+            ${p.name} - ${p.type}
+
+          </option>
+
+        `).join("")}
+
+      </select>
+
+    </div>
+
+
+    <div class="section">
+
+      <h2>
+        📸 Add a Memory
+      </h2>
+
+      <form id="memoryForm">
+
+        <div class="memory-form">
+
+          <div class="field">
+
+            <label>
+              Memory Title
+            </label>
+
+            <input
+              type="text"
+              id="memoryTitle"
+              placeholder="Example: First Day at Home"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Date
+            </label>
+
+            <input
+              type="date"
+              id="memoryDate"
+              required
+            >
+
+          </div>
+
+
+          <div class="field full">
+
+            <label>
+              Choose Photo
+            </label>
+
+            <input
+              type="file"
+              id="memoryPhoto"
+              accept="image/*"
+              required
+            >
+
+          </div>
+
+
+          <div class="field full">
+
+            <label>
+              Description
+            </label>
+
+            <textarea
+              id="memoryDescription"
+              placeholder="Write something special about this memory..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="add-btn"
+        >
+          ❤️ Save Memory
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <div class="section">
+
+      <h2>
+        ${petIcons[pet.type] || "🐾"}
+        ${pet.name}'s Memories
+      </h2>
+
+      <p class="memory-count">
+        ${memories.length}
+        ${memories.length === 1 ? "memory" : "memories"} saved
+      </p>
+
+
+      <div
+        id="memoryGallery"
+        class="gallery"
+      ></div>
+
+    </div>
+
+  `;
+
+
+  document
+    .getElementById("petSelect")
+    .addEventListener(
+      "change",
+      function () {
+
+        activePetId =
+          this.value;
+
+        localStorage.setItem(
+          "growPawActivePet",
+          activePetId
+        );
+
+        renderPage();
+
+      }
+    );
+
+
+  document
+    .getElementById("memoryForm")
+    .addEventListener(
+      "submit",
+      handleMemorySubmit
+    );
+
+
+  document
+    .getElementById("memoryDate")
+    .value =
+      new Date()
+        .toISOString()
+        .split("T")[0];
+
+
+  renderGallery(memories);
+
+}
+
+
+function handleMemorySubmit(event) {
+
+  event.preventDefault();
+
+
+  const title =
+    document
+      .getElementById("memoryTitle")
+      .value
+      .trim();
+
+
+  const date =
+    document
+      .getElementById("memoryDate")
+      .value;
+
+
+  const description =
+    document
+      .getElementById("memoryDescription")
+      .value
+      .trim();
+
+
+  const photoInput =
+    document
+      .getElementById("memoryPhoto");
+
+
+  const file =
+    photoInput.files[0];
+
+
+  if (!file) {
+
+    alert("Please choose a photo.");
+
+    return;
+
+  }
+
+
+  const reader =
+    new FileReader();
+
+
+  reader.onload = function(event) {
+
+    const memories =
+      getMemories();
+
+
+    const newMemory = {
+
+      id: Date.now(),
+
+      title: title,
+
+      date: date,
+
+      description: description,
+
+      photo: event.target.result
+
+    };
+
+
+    memories.push(newMemory);
+
+
+    saveMemories(memories);
+
+
+    alert("Memory saved ❤️");
+
+
+    renderPage();
+
+  };
+
+
+  reader.readAsDataURL(file);
+
+}
+
+
+function renderGallery(memories) {
+
+  const gallery =
+    document.getElementById(
+      "memoryGallery"
+    );
+
+
+  if (memories.length === 0) {
+
+    gallery.innerHTML = `
+
+      <div
+        class="empty"
+        style="grid-column:1/-1;"
+      >
+
+        <div class="empty-icon">
+          📸
+        </div>
+
+        <p>
+          No memories saved yet.
+        </p>
+
+        <p>
+          Add your first special moment above ❤️
+        </p>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  memories.sort(
+    (a, b) =>
+      new Date(b.date) -
+      new Date(a.date)
+  );
+
+
+  gallery.innerHTML =
+    memories.map(memory => `
+
+      <div class="memory-card">
+
+        <img
+          class="memory-image"
+          src="${memory.photo}"
+          alt="${memory.title}"
+        >
+
+
+        <div class="memory-content">
+
+          <h3>
+            ${memory.title}
+          </h3>
+
+
+          <div class="memory-date">
+            📅 ${formatDate(memory.date)}
+          </div>
+
+
+          ${
+            memory.description
+              ? `
+                <div class="memory-description">
+                  ${memory.description}
+                </div>
+              `
+              : ""
+          }
+
+
+          <button
+            class="delete-btn"
+            onclick="deleteMemory(${memory.id})"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+}
+
+
+function deleteMemory(id) {
+
+  if (
+    !confirm(
+      "Delete this memory?"
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  let memories =
+    getMemories();
+
+
+  memories =
+    memories.filter(
+      memory =>
+        memory.id !== id
+    );
+
+
+  saveMemories(memories);
+
+
+  renderPage();
+
+}
+
+
+renderPage();
+
+</script>
+
+</body>
+</html>
